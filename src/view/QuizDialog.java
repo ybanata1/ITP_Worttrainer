@@ -86,7 +86,7 @@ public class QuizDialog extends JDialog {
         add(panel);
     }
 
-    /** Zeigt eine neue Frage. bild ist null bei Textfragen. */
+    /** Zeigt eine neue Frage. Bild ist null bei Textfragen. */
     public void zeigeFrage(Frage f, Image bild) {
         if (bild != null) {
             frage.setText("");
