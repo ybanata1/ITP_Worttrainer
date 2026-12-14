@@ -12,6 +12,12 @@ public class HauptFenster extends JFrame {
     Color footerGrau = new Color(247, 248, 250);
     Color textDunkel = new Color(40, 44, 52);
 
+    // Buttons, die der Controller braucht
+    private JButton btnHangman = new JButton("Hangman");
+    private JButton btnQuiz = new JButton("Quiz-Modus");
+    private JButton btnVerwalten = new JButton("Listen verwalten");
+    private JButton btnBeenden = new JButton("Beenden");
+
     public HauptFenster() {
         setTitle("Rechtschreibtrainer");
         setSize(1025, 715);
@@ -41,10 +47,6 @@ public class HauptFenster extends JFrame {
         JPanel buttons = new JPanel(new GridLayout(1, 3, 10, 10));
         buttons.setBackground(Color.WHITE);
 
-        JButton btnHangman = new JButton("Hangman");
-        JButton btnQuiz = new JButton("Quiz-Modus");
-        JButton btnVerwalten = new JButton("Listen verwalten");
-
         btnHangman.setBackground(blau);
         btnQuiz.setBackground(blau);
         btnVerwalten.setBackground(blau);
@@ -57,9 +59,6 @@ public class HauptFenster extends JFrame {
         btnQuiz.setFont(new Font("Arial", Font.PLAIN, 20));
         btnVerwalten.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        btnHangman.addActionListener(e -> new SpielDialog(this).setVisible(true));
-        btnQuiz.addActionListener(e -> new QuizDialog(this).setVisible(true));
-        btnVerwalten.addActionListener(e -> new Verwaltungsdialog(this).setVisible(true));
         buttons.add(btnHangman);
         buttons.add(btnQuiz);
         buttons.add(btnVerwalten);
@@ -71,11 +70,9 @@ public class HauptFenster extends JFrame {
         JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 50, 20));
         footer.setBackground(footerGrau);
 
-        JButton btnBeenden = new JButton("Beenden");
         btnBeenden.setBackground(Color.WHITE);
         btnBeenden.setForeground(textDunkel);
         btnBeenden.setFont(new Font("Arial", Font.PLAIN, 20));
-        btnBeenden.addActionListener(e -> System.exit(0));
         footer.add(btnBeenden);
 
         panel.add(footer, BorderLayout.SOUTH);
@@ -83,7 +80,16 @@ public class HauptFenster extends JFrame {
         add(panel);
     }
 
-    public static void main(String[] args) {
-        new HauptFenster().setVisible(true);
+    public JButton getSpielButton() {
+        return btnHangman;
+    }
+    public JButton getQuizButton() {
+        return btnQuiz;
+    }
+    public JButton getVerwaltungButton() {
+        return btnVerwalten;
+    }
+    public JButton getBeendenButton() {
+        return btnBeenden;
     }
 }
