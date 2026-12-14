@@ -10,7 +10,6 @@ public class HauptFenster extends JFrame {
     Color orange = new Color(255, 145, 40);
     Color blau = new Color(37, 99, 235);
     Color footerGrau = new Color(247, 248, 250);
-    Color randGrau = new Color(210, 214, 220);
     Color textDunkel = new Color(40, 44, 52);
 
     public HauptFenster() {
@@ -39,30 +38,28 @@ public class HauptFenster extends JFrame {
         frage.setBackground(orange);
         mitte.add(frage, BorderLayout.NORTH);
 
-        JPanel buttons = new JPanel(new GridLayout(2, 2, 10, 10));
+        JPanel buttons = new JPanel(new GridLayout(1, 3, 10, 10));
         buttons.setBackground(Color.WHITE);
 
-        JButton btnHinzufuegen = new JButton("Liste hinzufügen");
         JButton btnHangman = new JButton("Hangman");
         JButton btnQuiz = new JButton("Quiz-Modus");
         JButton btnVerwalten = new JButton("Listen verwalten");
 
-        btnHinzufuegen.setBackground(blau);
         btnHangman.setBackground(blau);
         btnQuiz.setBackground(blau);
         btnVerwalten.setBackground(blau);
 
-        btnHinzufuegen.setForeground(Color.WHITE);
         btnHangman.setForeground(Color.WHITE);
         btnQuiz.setForeground(Color.WHITE);
         btnVerwalten.setForeground(Color.WHITE);
 
-        btnHinzufuegen.setFont(new Font("Arial", Font.PLAIN, 20));
         btnHangman.setFont(new Font("Arial", Font.PLAIN, 20));
         btnQuiz.setFont(new Font("Arial", Font.PLAIN, 20));
         btnVerwalten.setFont(new Font("Arial", Font.PLAIN, 20));
 
-        buttons.add(btnHinzufuegen);
+        btnHangman.addActionListener(e -> new SpielDialog(this).setVisible(true));
+        btnQuiz.addActionListener(e -> new QuizDialog(this).setVisible(true));
+        btnVerwalten.addActionListener(e -> new Verwaltungsdialog(this).setVisible(true));
         buttons.add(btnHangman);
         buttons.add(btnQuiz);
         buttons.add(btnVerwalten);
@@ -78,6 +75,7 @@ public class HauptFenster extends JFrame {
         btnBeenden.setBackground(Color.WHITE);
         btnBeenden.setForeground(textDunkel);
         btnBeenden.setFont(new Font("Arial", Font.PLAIN, 20));
+        btnBeenden.addActionListener(e -> System.exit(0));
         footer.add(btnBeenden);
 
         panel.add(footer, BorderLayout.SOUTH);
