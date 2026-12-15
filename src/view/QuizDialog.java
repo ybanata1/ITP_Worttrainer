@@ -141,4 +141,7 @@ public class QuizDialog extends JDialog {
     public JButton getBeendenButton() {
         return btnBeenden;
     }
+    public static void main(String[] args) {
+        new QuizDialog(null).setVisible(true);
+    }
 }

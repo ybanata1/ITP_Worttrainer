@@ -59,6 +59,9 @@ public class HauptFenster extends JFrame {
         btnQuiz.setFont(new Font("Arial", Font.PLAIN, 20));
         btnVerwalten.setFont(new Font("Arial", Font.PLAIN, 20));
 
+        btnHangman.addActionListener(e -> new SpielDialog(this).setVisible(true));
+        btnQuiz.addActionListener(e -> new QuizDialog(this).setVisible(true));
+        btnVerwalten.addActionListener(e -> new Verwaltungsdialog(this).setVisible(true));
         buttons.add(btnHangman);
         buttons.add(btnQuiz);
         buttons.add(btnVerwalten);
@@ -91,5 +94,8 @@ public class HauptFenster extends JFrame {
     }
     public JButton getBeendenButton() {
         return btnBeenden;
+    }
+    public static void main(String[] args) {
+        new HauptFenster().setVisible(true);
     }
 }
